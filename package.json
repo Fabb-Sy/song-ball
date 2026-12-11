@@ -1,0 +1,25 @@
+{
+  "name": "song-ball",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "render": "tsx scripts/render.ts",
+    "stills": "tsx scripts/stills.ts",
+    "check": "tsx scripts/check.ts",
+    "analyze": "tsx scripts/analyze.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "mp4-muxer": "^5.2.2"
+  }
+}
