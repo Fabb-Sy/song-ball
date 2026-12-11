@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Song Ball Studio</title>
+    <link rel="stylesheet" href="/src/web/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="panel">
+        <header class="brand">
+          <div class="logo"><span></span></div>
+          <div>
+            <h1>Song Ball Studio</h1>
+            <p>Generator video "ball escape" untuk TikTok</p>
+          </div>
+        </header>
+
+        <section>
+          <h2>Simulasi</h2>
+          <div class="row">
+            <label>Seed
+              <div class="inline">
+                <input id="seed" type="number" min="0" step="1" />
+                <button id="dice" class="ghost" title="Seed acak">Acak</button>
+              </div>
+            </label>
+            <label>Jumlah cincin <input id="rings" type="number" min="50" max="20000" step="50" /></label>
+          </div>
+          <div class="row">
+            <label>Escape di detik <input id="escapeAt" type="number" min="8" max="180" step="0.1" /></label>
+            <label>Outro (detik) <input id="outro" type="number" min="1" max="15" step="0.5" /></label>
+          </div>
+          <div class="row">
+            <label>Durasi mega-streak <input id="finaleDuration" type="number" min="1.5" max="12" step="0.5" /></label>
+            <label>Cincin pecah sebelum finale <select id="playShare">
+              <option value="0.05">Sedikit (5%)</option>
+              <option value="0.1">Normal (10%)</option>
+              <option value="0.2">Banyak (20%)</option>
+              <option value="0.35">Sangat banyak (35%)</option>
+            </select></label>
+          </div>
+        </section>
+
+        <section>
+          <h2>Tampilan</h2>
+          <label>Teks hook <small>({rings} = jumlah cincin, Enter = baris baru)</small>
+            <textarea id="hookText" rows="2"></textarea>
+          </label>
+          <label>Tema <select id="theme"></select></label>
+        </section>
+
+        <section>
+          <h2>Musik</h2>
+          <label>Lagu <select id="songSel"><option value="">Lagu demo (bawaan)</option></select></label>
+          <label class="file">
+            <input id="song" type="file" accept="audio/*" />
+            <span id="songName">…atau upload file lagu</span>
+          </label>
+          <div id="songInfo" class="song-info" hidden>
+            <div class="song-meta" id="songMeta"></div>
+            <div class="hint">Reff terdeteksi: klik untuk jadikan titik escape, ▶ untuk dengar</div>
+            <div id="cands" class="cands"></div>
+          </div>
+          <div class="row">
+            <label>Escape di detik lagu <small>(drop/reff)</small>
+              <input id="drop" type="number" min="0" step="0.01" placeholder="otomatis" />
+            </label>
+            <label>Cutoff muffle (Hz) <input id="muffleHz" type="number" min="150" max="4000" step="10" /></label>
+          </div>
+          <label class="check"><input id="beatSync" type="checkbox" /> Pantulan bola sinkron ke beat lagu</label>
+          <div class="row">
+            <label>Volume saat muffle <input id="muffleGain" type="range" min="0.1" max="1" step="0.01" /></label>
+            <label>Volume SFX <input id="sfxVolume" type="range" min="0" max="1" step="0.01" /></label>
+          </div>
+          <div class="row">
+            <label>Volume musik <input id="musicVolume" type="range" min="0" max="1" step="0.01" /></label>
+            <label>Loudness (LUFS) <input id="targetLufs" type="number" min="-24" max="-8" step="0.5" /></label>
+          </div>
+        </section>
+
+        <details>
+          <summary>Fisika (lanjutan)</summary>
+          <div class="row">
+            <label>Kecepatan bola <input id="ballSpeed" type="number" min="1" max="10" step="0.1" /></label>
+            <label>Putaran cincin <input id="rotationSpeed" type="number" min="0" max="4" step="0.05" /></label>
+          </div>
+          <div class="row">
+            <label>Celah min (°) <input id="gapMinDeg" type="number" min="10" max="180" step="1" /></label>
+            <label>Celah max (°) <input id="gapMaxDeg" type="number" min="10" max="240" step="1" /></label>
+          </div>
+          <div class="row">
+            <label>Kemungkinan belokan <input id="kinkChance" type="number" min="0" max="0.5" step="0.01" /></label>
+            <label>Twist <input id="twist" type="number" min="0" max="1" step="0.01" /></label>
+          </div>
+        </details>
+
+        <section class="actions">
+          <button id="exportBtn" class="primary">Export MP4 (1080×1920 · 60fps)</button>
+          <div id="exportBar" class="progress" hidden><div></div><span></span></div>
+          <button id="copyCli" class="ghost">Salin perintah CLI</button>
+          <p id="status" class="status"></p>
+        </section>
+      </aside>
+
+      <main class="stage">
+        <div class="phone">
+          <canvas id="view" width="1080" height="1920"></canvas>
+          <button id="bigPlay" class="big-play" aria-label="Play"></button>
+        </div>
+        <div class="transport">
+          <button id="play" class="round" aria-label="Play/Pause"></button>
+          <input id="scrub" type="range" min="0" max="1" step="0.001" value="0" />
+          <span id="time" class="time">0:00.0</span>
+          <label class="hd"><input id="hd" type="checkbox" checked /> HD</label>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/src/web/main.ts"></script>
+  </body>
+</html>

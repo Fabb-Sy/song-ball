@@ -1,0 +1,13 @@
+node_modules/
+dist/
+out/
+stills/
+music/
+*.f32
+# song files + generated analysis (keep meta.json)
+public/songs/**/*.mp3
+public/songs/**/*.wav
+public/songs/**/*.m4a
+public/songs/**/*.flac
+public/songs/**/*.ogg
+public/songs/**/analysis.json
